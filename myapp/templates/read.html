@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Testimonies</title>
+    {% include "nav.html" %}
+
+    <style>
+        /* ===== Base Styles ===== */
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #f4f6f9;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        /* ===== Testimony Card ===== */
+        .testimony-card {
+            background: white;
+            padding: 20px;
+            margin: 15px auto;
+            width: 70%;
+            max-width: 800px; /* prevents card from stretching too wide */
+            border-radius: 10px;
+            box-shadow: 0px 5px 18px rgba(0,0,0,0.1);
+            display: flex;
+            gap: 20px;
+            align-items: flex-start; /* align image and text at top */
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        /* Hover animation */
+        .testimony-card:hover {
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0px 12px 25px rgba(0,0,0,0.2);
+        }
+
+        /* ===== Image Styling ===== */
+        .testimony-card img {
+            width: 130px;
+            height: 130px;
+            object-fit: cover;
+            border-radius: 50%;
+            box-shadow: 0px 3px 10px rgba(0,0,0,0.2);
+            flex-shrink: 0;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .testimony-card:hover img {
+            transform: scale(1.1);
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+        }
+
+        /* ===== Text Area ===== */
+        .text-area {
+            flex: 1;
+            min-width: 0; /* important to allow text wrapping */
+            word-wrap: break-word;
+            overflow-wrap: break-word;
+        }
+
+        .text-area h3 {
+            margin: 0;
+            color: #222;
+            font-size: 22px;
+        }
+
+        .text-area p {
+            font-size: 16px;
+            color: #444;
+            line-height: 1.5;
+            margin-top: 10px;
+            word-break: break-word; /* wrap long words or URLs */
+        }
+
+        .text-area small {
+            color: #777;
+        }
+
+        .empty {
+            text-align: center;
+            font-size: 18px;
+            color: #666;
+            margin-top: 40px;
+        }
+
+        /* ===== Animations ===== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== Mobile Responsive ===== */
+        @media(max-width: 768px) {
+            .testimony-card {
+                width: 90%;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            .testimony-card img {
+                width: 120px;
+                height: 120px;
+            }
+
+            .text-area {
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>People's Testimonies</h1>
+
+    {% for t in testimonies %}
+        <div class="testimony-card">
+            
+            {% if t.image %}
+                <img src="{{ t.image.url }}" alt="Testimony Image">
+            {% endif %}
+
+            <div class="text-area">
+                <h3>{{ t.name }}</h3>
+                <p>{{ t.message }}</p>
+                <small>Submitted: {{ t.created_at|date:"M d, Y H:i" }}</small>
+            </div>
+
+        </div>
+    {% empty %}
+        <p class="empty">No testimonies yet.</p>
+    {% endfor %}
+
+</body>
+</html>

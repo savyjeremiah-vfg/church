@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Submit Your Prayer</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #6a11cb, #2575fc);
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            width: 400px;
+            max-width: 90%;
+            background: #fff;
+            margin: 50px auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            animation: fadeIn 0.8s ease forwards, slideUp 0.8s ease forwards;
+            transform: translateY(20px);
+            opacity: 0;
+        }
+        h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 14px;
+        }
+        button {
+            width: 100%;
+            padding: 12px;
+            background: #0066ff;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        button:hover {
+            background: #004ecc;
+            transform: scale(1.03);
+        }
+        .prayer-list {
+            margin-top: 30px;
+        }
+        .prayer-item {
+            background: #f0f0f0;
+            padding: 10px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+        }
+
+        @keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+        @keyframes slideUp { from {transform:translateY(20px);} to {transform:translateY(0);} }
+    </style>
+</head>
+<body>
+
+    {% include "nav.html" %}
+
+    <div class="container">
+        <h2>Submit Your Prayer</h2>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">Send Prayer</button>
+        </form>
+
+        <div class="prayer-list">
+            <h3>Recent Prayers</h3>
+            {% for prayer in prayers %}
+                <div class="prayer-item">
+                    <strong>{{ prayer.name }}</strong>: {{ prayer.message }}
+                </div>
+            {% empty %}
+                <p>No prayers yet.</p>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>
